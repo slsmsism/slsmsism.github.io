@@ -15,6 +15,24 @@ def review_count(p):
 ALL = sorted(PRODUCTS + PRODUCTS_B + PRODUCTS_C + PRODUCTS_D, key=review_count, reverse=True)
 OUT = os.path.dirname(os.path.abspath(__file__))
 
+# 허브 대표 이미지(og:image·twitter:image·Organization.logo) = 리뷰 1위 상품의 첫 번째 판매 이미지.
+# 1위는 3단 접이식 토퍼 매트리스(리뷰 30,989건)이고, 해당 파일은 assets/topper_main.jpg.
+# 순위가 바뀌면 이 값도 1위 상품 사진으로 자동으로 따라간다.
+OG_IMAGE = ALL[0]["images"][0][0] if ALL[0]["images"] else "topper_main.jpg"
+OG_ALT = ALL[0]["images"][0][1] if ALL[0]["images"] else "완소간소 3단 접이식 토퍼 매트리스 대표 이미지"
+
+_IMG_SIZE = {}
+def img_size(name):
+    """assets/ 안 실제 이미지의 픽셀 크기 — og:image:width·height에 쓴다."""
+    if name not in _IMG_SIZE:
+        try:
+            from PIL import Image
+            with Image.open(os.path.join(OUT, "assets", name)) as im:
+                _IMG_SIZE[name] = im.size
+        except Exception:
+            _IMG_SIZE[name] = None
+    return _IMG_SIZE[name]
+
 STORE_LABEL = {"slsmsism": "완소간소", "nolsoop": "노르웨이숲", "nolwood": "완소간소샵", "angler85": "앵글러",
                "cozy9": "코지나인", "rudens": "루덴스퍼니", "easyhouse": "이지하우스"}
 
@@ -25,8 +43,13 @@ def won(n):
     return f"{n:,}원"
 
 # ------------------------------------------------------------------ 공통 조각
-def head(title, desc, canonical, og_image=None, og_type="website"):
-    og_img = f"{BASE}/assets/{og_image}" if og_image else f"{BASE}/assets/liftup_main.jpg"
+def head(title, desc, canonical, og_image=None, og_type="website", og_alt=None):
+    og_name = og_image or OG_IMAGE
+    og_img = f"{BASE}/assets/{og_name}"
+    alt = og_alt or OG_ALT
+    size = img_size(og_name)
+    dims = (f'<meta property="og:image:width" content="{size[0]}">\n'
+            f'<meta property="og:image:height" content="{size[1]}">\n') if size else ""
     return f"""<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -41,9 +64,12 @@ def head(title, desc, canonical, og_image=None, og_type="website"):
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:image" content="{og_img}">
+{dims}<meta property="og:image:alt" content="{esc(alt)}">
 <meta property="og:url" content="{canonical}">
 <meta property="og:site_name" content="완소간소 · WANSOGANSO">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{og_img}">
+<meta name="twitter:image:alt" content="{esc(alt)}">
 <link rel="stylesheet" href="/assets/site.css">
 """
 
@@ -110,6 +136,15 @@ def org_ld():
         "description": BRAND["desc"],
         "slogan": BRAND["tagline"],
         "telephone": BRAND["tel"],
+        "logo": {
+            "@type": "ImageObject",
+            "@id": f"{BASE}/#logo",
+            "url": f"{BASE}/assets/{OG_IMAGE}",
+            "contentUrl": f"{BASE}/assets/{OG_IMAGE}",
+            **({"width": img_size(OG_IMAGE)[0], "height": img_size(OG_IMAGE)[1]} if img_size(OG_IMAGE) else {}),
+            "caption": OG_ALT,
+        },
+        "image": f"{BASE}/assets/{OG_IMAGE}",
         "sameAs": [BRAND["store_url"]],
         "contactPoint": {
             "@type": "ContactPoint",
@@ -230,7 +265,8 @@ def product_page(p, idx):
 
     price_was = f'<span class="was">{won(p["list_price"])}</span><span class="rate">{p["discount"]}</span>' if p.get("list_price") else ""
 
-    return head(title, desc, canon, p["images"][0][0] if p["images"] else None, "product") \
+    return head(title, desc, canon, p["images"][0][0] if p["images"] else None, "product",
+                p["images"][0][1] if p["images"] else None) \
         + ld(product_ld) + ld(faq_ld) + ld(bc_ld) + "</head>\n" + header(p["slug"]) + f"""
 <main id="main">
   <section class="hero" id="top">
@@ -409,6 +445,7 @@ def hub_page():
     item_list = {
         "@context": "https://schema.org",
         "@type": "ItemList",
+        "@id": BASE + "/#itemlist",
         "name": "완소간소 상품 라인업",
         "numberOfItems": len(ALL),
         "itemListElement": [
@@ -429,8 +466,27 @@ def hub_page():
     title = f"완소간소 공식 상품 가이드 — 1인가구 가구 {len(ALL)}종 스펙·가격 정리"
     desc = (f"완소간소가 판매하는 1인가구 가구 {len(ALL)}종의 가격·평점·사이즈·배송 조건을 "
             "스마트스토어 판매 페이지 기준으로 정리한 공식 상품 가이드입니다.")
+    webpage = {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "@id": BASE + "/#webpage",
+        "url": canon,
+        "name": title,
+        "description": desc,
+        "inLanguage": "ko",
+        "isPartOf": {"@id": BASE + "/#website"},
+        "about": {"@id": f"{BASE}/#organization"},
+        "mainEntity": {"@id": BASE + "/#itemlist"},
+        "primaryImageOfPage": {
+            "@type": "ImageObject",
+            "url": f"{BASE}/assets/{OG_IMAGE}",
+            **({"width": img_size(OG_IMAGE)[0], "height": img_size(OG_IMAGE)[1]} if img_size(OG_IMAGE) else {}),
+            "caption": OG_ALT,
+        },
+    }
 
-    return head(title, desc, canon, "liftup_main.jpg") + ld(org_ld()) + ld(item_list) + ld(website) + "</head>\n" + header(None) + f"""
+    return head(title, desc, canon, OG_IMAGE, "website", OG_ALT) \
+        + ld(org_ld()) + ld(item_list) + ld(website) + ld(webpage) + "</head>\n" + header(None) + f"""
 <main id="main">
   <section class="hub-hero">
     <div class="wrap">

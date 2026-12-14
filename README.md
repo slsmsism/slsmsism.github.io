@@ -11,7 +11,7 @@ Optimization)에 맞춰 정리한 정적 사이트입니다.
 
 | 경로 | 역할 |
 | --- | --- |
-| `/index.html` | 허브 — 브랜드 소개, 25개 라인업 카드(리뷰 많은 순), 가격·평점 요약표, `Organization`+`ItemList`+`WebSite` JSON-LD |
+| `/index.html` | 허브 — 브랜드 소개, 25개 라인업 카드(리뷰 많은 순), 가격·평점 요약표, `Organization`+`ItemList`+`WebSite`+`WebPage` JSON-LD |
 | `/<slug>/index.html` | 상품별 GEO 페이지 — `Product`+`FAQPage`+`BreadcrumbList` JSON-LD, 히어로·한눈에 보기·특징·스펙표·옵션표·추천 대상·관리·배송·FAQ·CTA |
 | `/assets/site.css` | 공통 디자인 시스템(노르웨이숲 GEO 사이트와 동일) |
 | `/assets/*.jpg` | 각 상품 대표 이미지(스마트스토어 판매 페이지 이미지) |
@@ -68,6 +68,9 @@ python3 build.py     # index.html + 25개 상품 페이지 + llms.txt + sitemap.
   "판매 페이지에 숫자로 표기되어 있지 않음"으로 적었습니다.
 - 대표 이미지는 각 판매 페이지 이미지를 사용했습니다. 일부 상품(dressroom·folding-fire-pit 등)은
   대표 이미지 URL을 아직 확보하지 못해 사진 없이 텍스트 히어로로 두었습니다.
+- 허브의 대표 이미지(`og:image`·`twitter:image`·`Organization.logo`·`WebPage.primaryImageOfPage`)는
+  리뷰 1위 상품의 첫 번째 판매 이미지(`assets/topper_main.jpg`, 3단 접이식 토퍼 매트리스)입니다.
+  `build.py`의 `OG_IMAGE = ALL[0]["images"][0][0]`로 정의해, 순위가 바뀌면 1위 상품 사진으로 자동으로 따라갑니다.
 - wall-mirror는 2026-12-14에 잘못 연결돼 있던 이미지(roll_bed_main.png)를 판매 페이지 대표 이미지로
   교체했습니다(`assets/wall_mirror_main.jpg`, `assets/wall_mirror_02.jpg`).
 
