@@ -46,3 +46,21 @@
 
 ## 4. 수납스툴 — https://naver.me/G6ZgGeI3 → (미확인)
 ## 5. 더블침대 — https://naver.me/GVbftbRc → (미확인)
+
+## 대표 이미지 보충 (2026-12-14, 빈 이미지 9종)
+각 상품 판매 페이지에서 대표 이미지(og:image)와 갤러리 이미지를 1000px 원본으로 내려받아 `assets/`에 저장하고 `images`에 경로·alt를 채웠다. 아래 URL은 내려받은 이미지 원본 주소다.
+
+| slug | 상품번호 | 저장 파일 | 출처 이미지 |
+|---|---|---|---|
+| folding-fire-pit | 5081237660 | folding_fire_pit_1.jpg, _2.jpg | https://shop-phinf.pstatic.net/20200902_276/15990223564577BSvN_JPEG/158191284920058_383451655.jpg , https://shop-phinf.pstatic.net/20251112_95/1762939361651gaTIP_JPEG/88517668458743200_253292613.jpg |
+| dressroom | 4890146465 | dressroom_1.jpg, _2.jpg | https://shop-phinf.pstatic.net/20260311_177/1773190863623Y2NHY_JPEG/54286269521260311_707608922.jpg , https://shop-phinf.pstatic.net/20200413_213/1586757956156IUIOV_JPEG/24118694580609083_1672118099.jpg |
+| roll-bed | 5223040193 | roll_bed_main.png, roll_bed_2.jpg | https://shop-phinf.pstatic.net/20260115_85/1768445777616ksw7b_PNG/11282136078521741_1025819713.png , https://shop-phinf.pstatic.net/20240724_124/1721808435397RTx8a_JPEG/4502720803488208_2046027406.jpeg |
+| leg-pillow | 5150047085 | leg_pillow_1.jpg, _2.jpg | https://shop-phinf.pstatic.net/20260922_98/1790058204753xJHC2_JPEG/40418477768137828_1654553806.jpg , https://shop-phinf.pstatic.net/20210819_180/1629358928878M0hbH_JPEG/30494824614258207_873933333.jpg |
+| midcentury-mirror | 5624099823 | midcentury_mirror_1.jpg, _2.jpg | https://shop-phinf.pstatic.net/20260130_93/17697445540544i60g_JPEG/47395449790965818_2088349389.jpg , https://shop-phinf.pstatic.net/20240506_1/1714959387893V5NBY_JPEG/116095283629664966_1051097704.jpg |
+| latex-pillow | 5767920015 | latex_pillow_1.jpg, _2.jpg | https://shop-phinf.pstatic.net/20230210_162/1676003924788MvpWC_JPEG/77139759610786285_407013641.jpg , https://shop-phinf.pstatic.net/20230210_300/1676003150918QLMsc_JPEG/77138985749268348_1980741835.jpg |
+| plastic-pallet | 11586165620 | plastic_pallet_1.jpg, _2.jpg | https://shop-phinf.pstatic.net/20250313_117/1741850706615z1U9H_JPEG/10467307609407317_1139423417.jpg , https://shop-phinf.pstatic.net/20250313_31/1741850709110BHCDf_JPEG/10467310091354628_1288595616.jpg |
+| body-pillow | 13531666248 | body_pillow_1.jpg, _2.jpg | https://shop-phinf.pstatic.net/20251014_107/1760447249753hqUee_JPEG/94580088878542970_212446025.jpg , https://shop-phinf.pstatic.net/20251015_280/1760454727549XpBKA_JPEG/12026691671379046_700444764.jpg |
+| recycling-bin | 6014503868 | recycling_bin_1.jpg, _2.jpg | https://shop-phinf.pstatic.net/20260916_266/17895276737129h2IA_JPEG/123660521496543753_1114082493.jpg , https://shop-phinf.pstatic.net/20220817_174/1660707774971UYHHV_JPEG/61843663640916054_1274885379.jpg |
+
+- 플라스틱 깔판·바디필로우의 og:image에는 판매처가 붙인 "AI 생성" 워터마크가 있어, 대표 이미지 대신 같은 갤러리의 실제 촬영 컷을 골랐다.
+- 접이식 화로대는 27·35·43cm 세 사이즈를 나란히 세운 컷을 함께 넣어 높이 차이를 보여 준다.
