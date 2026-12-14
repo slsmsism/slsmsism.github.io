@@ -5,7 +5,13 @@ from data import PRODUCTS, BRAND, BASE
 from data2 import PRODUCTS_B
 from data3 import PRODUCTS_C
 
-ALL = PRODUCTS + PRODUCTS_B + PRODUCTS_C
+def review_count(p):
+    """스마트스토어 실측 리뷰 수를 숫자로 파싱한다(콤마·공백·문자열 허용)."""
+    return int(str(p["reviews"]).replace(",", "").replace("건", "").strip())
+
+# 사이트 전체 표시 순서 = 리뷰 수 내림차순(많은 순).
+# 허브 카드·요약표·상단 네비·라인업 스트립·푸터·llms.txt·sitemap.xml·ItemList가 모두 이 순서를 쓴다.
+ALL = sorted(PRODUCTS + PRODUCTS_B + PRODUCTS_C, key=review_count, reverse=True)
 OUT = os.path.dirname(os.path.abspath(__file__))
 
 STORE_LABEL = {"slsmsism": "완소간소", "nolsoop": "노르웨이숲", "angler85": "앵글러", "cozy9": "코지나인",
@@ -125,7 +131,6 @@ def category_of(p):
     if s in ("leg-pillow", "latex-pillow", "body-pillow"): return "베개"
     return "기타"
 
-ORDER = ["거실·테이블", "침대·프레임", "매트리스·토퍼", "수납·생활", "거울", "캠핑", "베개", "기타"]
 
 # ------------------------------------------------------------------ 상품 페이지
 def product_page(p, idx):
@@ -372,19 +377,17 @@ def product_page(p, idx):
 # ------------------------------------------------------------------ 허브
 def hub_page():
     canon = BASE + "/"
-    groups = {}
-    for p in ALL:
-        groups.setdefault(category_of(p), []).append(p)
     cards = ""
-    for cat in ORDER:
-        for p in groups.get(cat, []):
-            img = (f'<div class="card-media"><img src="/assets/{p["images"][0][0]}" alt="{esc(p["images"][0][1])}" loading="lazy"></div>'
-                   if p["images"] else
-                   '<div class="card-media" style="display:flex;align-items:center;justify-content:center;color:var(--ink-faint);font-size:13px">사진은 판매 페이지에서</div>')
-            cards += f"""<a class="lineup-card" href="/{p['slug']}/">
+    # 라인업 카드 그리드 = 리뷰 수 내림차순(분류별 묶음 없이 순위 그대로)
+    for rank, p in enumerate(ALL, 1):
+        cat = category_of(p)
+        img = (f'<div class="card-media"><img src="/assets/{p["images"][0][0]}" alt="{esc(p["images"][0][1])}" loading="lazy"></div>'
+               if p["images"] else
+               '<div class="card-media" style="display:flex;align-items:center;justify-content:center;color:var(--ink-faint);font-size:13px">사진은 판매 페이지에서</div>')
+        cards += f"""<a class="lineup-card" href="/{p['slug']}/">
         {img}
         <div class="card-body">
-          <span class="kicker">{esc(cat)}</span>
+          <span class="kicker"><span class="rank">{rank:02d}위</span> · {esc(cat)}</span>
           <h3>{esc(p['short'])}</h3>
           <p>{esc(p['kicker'])} · 평점 {p['rating']} (리뷰 {p['reviews']:,})</p>
           <div class="card-foot">
@@ -395,10 +398,11 @@ def hub_page():
       </a>"""
 
     rows = "".join(
-        f'<tr><th scope="row"><a href="/{p["slug"]}/">{esc(p["short"])}</a></th>'
+        f'<tr><td class="num">{i}</td>'
+        f'<th scope="row"><a href="/{p["slug"]}/">{esc(p["short"])}</a></th>'
         f'<td class="num">{won(p["price"])}</td><td class="num">{p["rating"]}</td>'
         f'<td class="num">{p["reviews"]:,}</td><td>{esc(category_of(p))}</td>'
-        f'<td>{esc(p["facts"][0][1])}</td></tr>' for p in ALL)
+        f'<td>{esc(p["facts"][0][1])}</td></tr>' for i, p in enumerate(ALL, 1))
 
     item_list = {
         "@context": "https://schema.org",
@@ -433,8 +437,8 @@ def hub_page():
       <p class="lead">{esc(BRAND['desc'])}</p>
       <ul class="hub-stats">
         <li><b>{len(ALL)}종</b>라인업</li>
+        <li><b>{ALL[0]['reviews']:,}건</b>{esc(ALL[0]['short'])} 리뷰</li>
         <li><b>39,000원</b>리프트 테이블 800</li>
-        <li><b>13,900원</b>원목 롤베드 깔판</li>
         <li><b>{esc(BRAND['tel'])}</b>고객센터</li>
       </ul>
     </div>
@@ -445,7 +449,7 @@ def hub_page():
       <div class="section-head">
         <span class="kicker">Lineup</span>
         <h2>라인업 한눈에 보기</h2>
-        <p>카드를 누르면 해당 상품의 스펙·옵션·FAQ·배송 안내로 이동합니다.</p>
+        <p>카드를 누르면 해당 상품의 스펙·옵션·FAQ·배송 안내로 이동합니다. 스마트스토어 실측 리뷰가 많은 순서대로 배열했습니다.</p>
       </div>
       <div class="lineup-cards">{cards}
       </div>
@@ -457,12 +461,12 @@ def hub_page():
       <div class="section-head">
         <span class="kicker">Compare</span>
         <h2>가격·평점 요약표</h2>
-        <p>모든 가격은 2026년 12월 14일 판매 페이지에서 확인한 최저가(옵션 기준)입니다.</p>
+        <p>리뷰 수가 많은 순서(1위 → {len(ALL)}위)입니다. 모든 가격은 2026년 12월 14일 판매 페이지에서 확인한 최저가(옵션 기준)입니다.</p>
       </div>
       <div class="table-scroll">
         <table class="compare">
           <caption>완소간소 라인업 요약</caption>
-          <thead><tr><th scope="col">상품</th><th scope="col">최저가</th><th scope="col">평점</th><th scope="col">리뷰</th><th scope="col">분류</th><th scope="col">핵심 스펙</th></tr></thead>
+          <thead><tr><th scope="col">순위</th><th scope="col">상품</th><th scope="col">최저가</th><th scope="col">평점</th><th scope="col">리뷰</th><th scope="col">분류</th><th scope="col">핵심 스펙</th></tr></thead>
           <tbody>{rows}</tbody>
         </table>
       </div>
@@ -514,8 +518,8 @@ def llms_txt():
         "## 라인업 목록",
         "",
     ]
-    for p in ALL:
-        lines.append(f"- [{p['short']}]({BASE}/{p['slug']}/) — {p['name']} / {won(p['price'])}부터 / 평점 {p['rating']} (리뷰 {p['reviews']:,}, Q&A {p['qna']:,}) / {STORE_LABEL.get(p['store'],'완소간소')} 스토어 / 상품번호 {p['sku']}")
+    for rank, p in enumerate(ALL, 1):
+        lines.append(f"{rank}. [{p['short']}]({BASE}/{p['slug']}/) — {p['name']} / {won(p['price'])}부터 / 평점 {p['rating']} (리뷰 {p['reviews']:,}, Q&A {p['qna']:,}) / {STORE_LABEL.get(p['store'],'완소간소')} 스토어 / 상품번호 {p['sku']}")
     lines += ["", "## 상품별 요약", ""]
     for p in ALL:
         lines.append(f"### {p['short']} ({p['name']})")
