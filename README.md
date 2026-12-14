@@ -66,8 +66,10 @@ python3 build.py     # index.html + 25개 상품 페이지 + llms.txt + sitemap.
   **2026-12-14 네이버 스마트스토어 상품 페이지**에서 직접 확인한 값.
 - 판매 페이지에 숫자로 없는 값(상승 높이, 내부 치수, 일부 무게·높이)은 추정하지 않고
   "판매 페이지에 숫자로 표기되어 있지 않음"으로 적었습니다.
-- 대표 이미지는 각 판매 페이지 이미지를 사용했습니다. dressroom·wall-mirror·folding-fire-pit은
+- 대표 이미지는 각 판매 페이지 이미지를 사용했습니다. 일부 상품(dressroom·folding-fire-pit 등)은
   대표 이미지 URL을 아직 확보하지 못해 사진 없이 텍스트 히어로로 두었습니다.
+- wall-mirror는 2026-12-14에 잘못 연결돼 있던 이미지(roll_bed_main.png)를 판매 페이지 대표 이미지로
+  교체했습니다(`assets/wall_mirror_main.jpg`, `assets/wall_mirror_02.jpg`).
 
 ## 수정 시
 
