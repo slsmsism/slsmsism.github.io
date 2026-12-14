@@ -58,6 +58,7 @@ def head(title, desc, canonical, og_image=None, og_type="website", og_alt=None):
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="naver-site-verification" content="476529c17b6f164803da52c262520a20192cbd4e">
 <link rel="canonical" href="{canonical}">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM용 요약 문서">
 <meta property="og:type" content="{og_type}">
