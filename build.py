@@ -4,6 +4,7 @@ import json, os, shutil, html
 from data import PRODUCTS, BRAND, BASE
 from data2 import PRODUCTS_B
 from data3 import PRODUCTS_C
+from data4 import PRODUCTS_D
 
 def review_count(p):
     """스마트스토어 실측 리뷰 수를 숫자로 파싱한다(콤마·공백·문자열 허용)."""
@@ -11,11 +12,11 @@ def review_count(p):
 
 # 사이트 전체 표시 순서 = 리뷰 수 내림차순(많은 순).
 # 허브 카드·요약표·상단 네비·라인업 스트립·푸터·llms.txt·sitemap.xml·ItemList가 모두 이 순서를 쓴다.
-ALL = sorted(PRODUCTS + PRODUCTS_B + PRODUCTS_C, key=review_count, reverse=True)
+ALL = sorted(PRODUCTS + PRODUCTS_B + PRODUCTS_C + PRODUCTS_D, key=review_count, reverse=True)
 OUT = os.path.dirname(os.path.abspath(__file__))
 
-STORE_LABEL = {"slsmsism": "완소간소", "nolsoop": "노르웨이숲", "angler85": "앵글러", "cozy9": "코지나인",
-               "rudens": "루덴스퍼니", "easyhouse": "이지하우스"}
+STORE_LABEL = {"slsmsism": "완소간소", "nolsoop": "노르웨이숲", "nolwood": "완소간소샵", "angler85": "앵글러",
+               "cozy9": "코지나인", "rudens": "루덴스퍼니", "easyhouse": "이지하우스"}
 
 def esc(s):
     return html.escape(str(s), quote=True)
@@ -125,10 +126,11 @@ def category_of(p):
     if s in ("liftup-table", "lift-table"): return "거실·테이블"
     if s in ("single-bed", "double-bed", "roll-bed", "plastic-pallet"): return "침대·프레임"
     if s in ("topper", "bonnell-mattress"): return "매트리스·토퍼"
-    if s in ("stool", "hanger", "dressroom", "recycling-bin"): return "수납·생활"
+    if s in ("stool", "hanger", "dressroom", "recycling-bin", "bench-storage", "wardrobe", "fireplace-console"): return "수납·생활"
     if s in ("fire-pit", "octagon-fire-pit", "folding-fire-pit"): return "캠핑"
     if s in ("wall-mirror", "mirror-700", "midcentury-mirror"): return "거울"
     if s in ("leg-pillow", "latex-pillow", "body-pillow"): return "베개"
+    if s == "keycase": return "자동차용품"
     return "기타"
 
 
@@ -526,7 +528,8 @@ def llms_txt():
         lines.append(f"- URL: {BASE}/{p['slug']}/")
         lines.append(f"- 상품번호: {p['sku']} / 판매처: {STORE_LABEL.get(p['store'],'완소간소')} ({p['url']})")
         lines.append(f"- 가격: {won(p['price'])}부터 (정가 {won(p['list_price'])}, {p['discount']} 할인)")
-        lines.append(f"- 평점: {p['rating']} (최근 6개월 {p['rating6']}), 리뷰 {p['reviews']:,}건, Q&A {p['qna']:,}건, 4점 이상 {p['pos']}")
+        rating6 = f" (최근 6개월 {p['rating6']})" if p.get("rating6") else " (최근 6개월 리뷰 없음)"
+        lines.append(f"- 평점: {p['rating']}{rating6}, 리뷰 {p['reviews']:,}건, Q&A {p['qna']:,}건, 4점 이상 {p['pos']}")
         lines.append(f"- 배송: {p['ship']} / {p['delivery']}")
         for k, v in p["summary_table"]:
             lines.append(f"- {k}: {v}")

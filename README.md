@@ -11,12 +11,12 @@ Optimization)에 맞춰 정리한 정적 사이트입니다.
 
 | 경로 | 역할 |
 | --- | --- |
-| `/index.html` | 허브 — 브랜드 소개, 21개 라인업 카드, 가격·평점 요약표, `Organization`+`ItemList`+`WebSite` JSON-LD |
+| `/index.html` | 허브 — 브랜드 소개, 25개 라인업 카드(리뷰 많은 순), 가격·평점 요약표, `Organization`+`ItemList`+`WebSite` JSON-LD |
 | `/<slug>/index.html` | 상품별 GEO 페이지 — `Product`+`FAQPage`+`BreadcrumbList` JSON-LD, 히어로·한눈에 보기·특징·스펙표·옵션표·추천 대상·관리·배송·FAQ·CTA |
 | `/assets/site.css` | 공통 디자인 시스템(노르웨이숲 GEO 사이트와 동일) |
 | `/assets/*.jpg` | 각 상품 대표 이미지(스마트스토어 판매 페이지 이미지) |
-| `/llms.txt` | 21개 라인업의 가격·평점·스펙·배송·FAQ 요약(LLM용) |
-| `/sitemap.xml` | 허브 + 21개 상품 + llms.txt |
+| `/llms.txt` | 25개 라인업의 가격·평점·스펙·배송·FAQ 요약(LLM용) |
+| `/sitemap.xml` | 허브 + 25개 상품 + llms.txt |
 | `/robots.txt` | AI 봇(GPTBot·OAI-SearchBot·ChatGPT-User·PerplexityBot·ClaudeBot·Google-Extended·Yeti) Allow |
 
 ## 상품 슬러그
@@ -44,15 +44,20 @@ Optimization)에 맞춰 정리한 정적 사이트입니다.
 | plastic-pallet | 플라스틱 매트리스 깔판 받침대 | 11586165620 | 루덴스퍼니 |
 | body-pillow | 임산부 U자 바디필로우 | 13531666248 | 루덴스퍼니 |
 | recycling-bin | 가정용 이동식 분리수거함 | 6014503868 | 이지하우스 |
+| keycase | 버거키 자동차 스마트키 케이스 | 5723501333 | 완소간소 |
+| fireplace-console | 인테리어 벽난로 콘솔 장식장 LED조명 800 | 6041579356 | 완소간소샵 |
+| bench-storage | 낮은 벤치 수납 의자 수납장 | 6819059621 | 완소간소샵 |
+| wardrobe | 노블 장롱 옷장·이불장·수납장 세트 10자 3000 | 7057553473 | 완소간소샵 |
 
 ## 빌드
 
 ```bash
 cd work/geo_wanso_site
-python3 build.py     # index.html + 21개 상품 페이지 + llms.txt + sitemap.xml + robots.txt 생성
+python3 build.py     # index.html + 25개 상품 페이지 + llms.txt + sitemap.xml + robots.txt 생성
 ```
 
-- 데이터: `data.py`(1~6번), `data2.py`(7~15번), `data3.py`(16~21번)
+- 데이터: `data.py`(1~6번), `data2.py`(7~15번), `data3.py`(16~21번), `data4.py`(22~25번)
+- 정렬: `build.py`가 `review_count()`로 리뷰 수를 숫자로 파싱해 **내림차순**으로 ALL을 만든다. 허브 카드·요약표·상단 네비·라인업 스트립·푸터·llms.txt·sitemap.xml·ItemList가 모두 이 순서를 따른다.
 - 검증: 생성된 모든 `ld+json` 블록을 `json.loads`로 파싱해 문법 확인
 
 ## 데이터 출처·원칙
