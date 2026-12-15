@@ -610,7 +610,7 @@ def sitemap():
     urls += [(f"{BASE}/{p['slug']}/", "0.9") for p in ALL]
     urls += [(BASE + "/llms.txt", "0.5")]
     body = "".join(
-        f"  <url>\n    <loc>{u}</loc>\n    <lastmod>2026-12-14</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>{pr}</priority>\n  </url>\n"
+        f"  <url>\n    <loc>{u}</loc>\n    <lastmod>2026-12-15</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>{pr}</priority>\n  </url>\n"
         for u, pr in urls)
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + body + "</urlset>\n")
