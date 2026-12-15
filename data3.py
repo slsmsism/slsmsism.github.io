@@ -1,5 +1,8 @@
 # -*- coding: utf-8 -*-
-"""완소간소 GEO 사이트 데이터 3부 — 16~21번 상품 (2026-12-14 실측)."""
+"""완소간소 GEO 사이트 데이터 3부 — 16~21번 상품 (2026-12-14 실측).
+
+구매 링크(url·cta)는 2026-12-15 네이버 마케팅 링크(mkt.shopping.naver.com/link/…)로 일괄 교체.
+"""
 
 PRODUCTS_C = [
     # ---------------------------------------------------------------- 16 다리베개
@@ -9,8 +12,8 @@ PRODUCTS_C = [
         "sku": "5150047085",
         "store": "cozy9",
         "store_name": "코지나인 스토어",
-        "url": "https://smartstore.naver.com/cozy9/products/5150047085",
-        "cta": "https://naver.me/5thTkcL8",
+        "url": "https://mkt.shopping.naver.com/link/682cb1b22f0ac5782177570c",
+        "cta": "https://mkt.shopping.naver.com/link/682cb1b22f0ac5782177570c",
         "name": "다리올리고자기 다리 베개 무릎 쿠션 50×55cm",
         "short": "다리베개",
         "kicker": "다리 쿠션 · 굴곡형",
@@ -110,8 +113,8 @@ PRODUCTS_C = [
         "sku": "5624099823",
         "store": "cozy9",
         "store_name": "코지나인 스토어",
-        "url": "https://smartstore.naver.com/cozy9/products/5624099823",
-        "cta": "https://naver.me/GgenEYic",
+        "url": "https://mkt.shopping.naver.com/link/682cb1b2fd7d167e0feb357c",
+        "cta": "https://mkt.shopping.naver.com/link/682cb1b2fd7d167e0feb357c",
         "name": "이동식 스틸 아치형 전신거울 (아르꼬·원썸·엔젤릭)",
         "short": "아치형 스틸 거울",
         "kicker": "아치형 · 스틸 전신거울",
@@ -212,8 +215,8 @@ PRODUCTS_C = [
         "sku": "5767920015",
         "store": "cozy9",
         "store_name": "코지나인 스토어",
-        "url": "https://smartstore.naver.com/cozy9/products/5767920015",
-        "cta": "https://naver.me/FSQAUTsl",
+        "url": "https://mkt.shopping.naver.com/link/682cb1b2efd7a65d5547eaa7",
+        "cta": "https://mkt.shopping.naver.com/link/682cb1b2efd7a65d5547eaa7",
         "name": "천연라텍스 경추 베개 (땅콩·굴곡형)",
         "short": "라텍스 베개",
         "kicker": "경추 · 낮은 베개",
@@ -310,8 +313,8 @@ PRODUCTS_C = [
         "sku": "11586165620",
         "store": "rudens",
         "store_name": "루덴스퍼니 스토어",
-        "url": "https://smartstore.naver.com/rudens_furniture/products/11586165620",
-        "cta": "https://naver.me/5Gp1YVca",
+        "url": "https://mkt.shopping.naver.com/link/696882167c27246bfcb35c95",
+        "cta": "https://mkt.shopping.naver.com/link/696882167c27246bfcb35c95",
         "name": "플라스틱 매트리스 깔판 받침대 (저상형 침대프레임)",
         "short": "플라스틱 깔판",
         "kicker": "저상형 · 매트리스 받침대",
@@ -408,8 +411,8 @@ PRODUCTS_C = [
         "sku": "13531666248",
         "store": "rudens",
         "store_name": "루덴스퍼니 스토어",
-        "url": "https://smartstore.naver.com/rudens_furniture/products/13531666248",
-        "cta": "https://naver.me/GIIGnAjI",
+        "url": "https://mkt.shopping.naver.com/link/6b2093d24e230b4eda701a39",
+        "cta": "https://mkt.shopping.naver.com/link/6b2093d24e230b4eda701a39",
         "name": "임산부 U자 바디필로우 (냉감 커버)",
         "short": "U자 바디필로우",
         "kicker": "바디필로우 · 안고자는 베개",
@@ -504,8 +507,8 @@ PRODUCTS_C = [
         "sku": "6014503868",
         "store": "easyhouse",
         "store_name": "이지하우스 스토어",
-        "url": "https://smartstore.naver.com/easy-house/products/6014503868",
-        "cta": "https://naver.me/xcWOSsBC",
+        "url": "https://mkt.shopping.naver.com/link/6b20935d0435a55d97469167",
+        "cta": "https://mkt.shopping.naver.com/link/6b20935d0435a55d97469167",
         "name": "가정용 이동식 분리수거함 (버튼형 뚜껑)",
         "short": "분리수거함",
         "kicker": "이동식 · 재활용 수거함",

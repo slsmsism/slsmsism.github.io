@@ -1,5 +1,9 @@
 # -*- coding: utf-8 -*-
-"""완소간소 GEO 사이트 데이터 (2026-12-14 스마트스토어 실측)."""
+"""완소간소 GEO 사이트 데이터 (2026-12-14 스마트스토어 실측).
+
+구매 링크(url·cta)는 2026-12-15 네이버 마케팅 링크(mkt.shopping.naver.com/link/…)로 일괄 교체했다.
+원본 스마트스토어 상품번호는 sku에 그대로 남아 있다. 스토어 홈(BRAND['store_url'])은 유지.
+"""
 
 BASE = "https://slsmsism.github.io"
 
@@ -34,8 +38,8 @@ PRODUCTS = [
         "sku": "5226121962",
         "store": "nolsoop",
         "store_name": "노르웨이숲 스토어",
-        "url": "https://smartstore.naver.com/nolsoop/products/5226121962",
-        "cta": "https://smartstore.naver.com/nolsoop/products/5226121962",
+        "url": "https://mkt.shopping.naver.com/link/682cb019814c2c37cf007724",
+        "cta": "https://mkt.shopping.naver.com/link/682cb019814c2c37cf007724",
         "name": "원목 타원형 템바보드 거실 리프트업 테이블 800",
         "short": "리프트업 테이블 800",
         "kicker": "리프트업 · 소파 테이블",
@@ -152,8 +156,8 @@ PRODUCTS = [
         "sku": "3588096392",
         "store": "slsmsism",
         "store_name": "완소간소 스토어",
-        "url": "https://smartstore.naver.com/slsmsism/products/3588096392",
-        "cta": "https://naver.me/xFXVZX2F",
+        "url": "https://mkt.shopping.naver.com/link/682cb0b7815d2663a4636293",
+        "cta": "https://mkt.shopping.naver.com/link/682cb0b7815d2663a4636293",
         "name": "미니 원룸 싱글 침대 일체형 2단 서랍형 MS",
         "short": "싱글 침대",
         "kicker": "원룸 · 1인용 침대",
@@ -269,8 +273,8 @@ PRODUCTS = [
         "sku": "3655991672",
         "store": "slsmsism",
         "store_name": "완소간소 스토어",
-        "url": "https://smartstore.naver.com/slsmsism/products/3655991672",
-        "cta": "https://naver.me/59bv7joX",
+        "url": "https://mkt.shopping.naver.com/link/682cb0b762fffc0a4a4abe2d",
+        "cta": "https://mkt.shopping.naver.com/link/682cb0b762fffc0a4a4abe2d",
         "name": "3단 접이식 토퍼 매트리스 멀티싱글",
         "short": "토퍼 매트리스",
         "kicker": "3단 접이식 · 수면매트",
@@ -385,8 +389,8 @@ PRODUCTS = [
         "sku": "4763529508",
         "store": "slsmsism",
         "store_name": "완소간소 스토어",
-        "url": "https://smartstore.naver.com/slsmsism/products/4763529508",
-        "cta": "https://naver.me/G6ZgGeI3",
+        "url": "https://mkt.shopping.naver.com/link/682cb0a6ab37d3625243bfd7",
+        "cta": "https://mkt.shopping.naver.com/link/682cb0a6ab37d3625243bfd7",
         "name": "원형 화장대 의자 원목 패브릭 수납 스툴",
         "short": "수납 스툴",
         "kicker": "화장대 의자 · 수납 스툴",
@@ -501,8 +505,8 @@ PRODUCTS = [
         "sku": "4861150291",
         "store": "slsmsism",
         "store_name": "완소간소 스토어",
-        "url": "https://smartstore.naver.com/slsmsism/products/4861150291",
-        "cta": "https://naver.me/GVbftbRc",
+        "url": "https://mkt.shopping.naver.com/link/682cb0a6fd7d167e0feb3572",
+        "cta": "https://mkt.shopping.naver.com/link/682cb0a6fd7d167e0feb3572",
         "name": "수납 LED 더블 침대 프레임 D (매트리스 포함 구성)",
         "short": "더블 침대",
         "kicker": "LED 헤드 · 수납 침대",
@@ -618,8 +622,8 @@ PRODUCTS = [
         "sku": "8268624741",
         "store": "slsmsism",
         "store_name": "완소간소 스토어",
-        "url": "https://smartstore.naver.com/slsmsism/products/8268624741",
-        "cta": "https://naver.me/5yqiAsht",
+        "url": "https://mkt.shopping.naver.com/link/682cb0a5b84505306af8f65f",
+        "cta": "https://mkt.shopping.naver.com/link/682cb0a5b84505306af8f65f",
         "name": "본넬 스프링 매트리스 21cm (MS·S·SS·D·Q)",
         "short": "본넬 매트리스",
         "kicker": "본넬 스프링 · 21cm",

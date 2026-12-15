@@ -1,9 +1,13 @@
 # 완소간소 GEO 사이트 — 실측 데이터 (2026-12-14 브라우저 확인)
 
+> **구매 링크 현행 (2026-12-15 갱신)** — 사이트의 구매 버튼(히어로·하단 CTA)·JSON-LD `offers.url`·`llms.txt` 판매처 링크는
+> 모두 네이버 마케팅 링크(`mkt.shopping.naver.com/link/…`)로 교체했다. 아래 각 항목의 URL·CTA가 현재 링크이고,
+> 상품번호(`sku`)는 원본 스마트스토어 상품 번호다. 스토어 홈(`smartstore.naver.com/slsmsism` 등)은 그대로 둔다.
+
 모든 값은 스마트스토어 상품 페이지에서 직접 확인. 확인 못 한 값은 "확인 불가"로 적는다.
 
 ## 1. 리프트업 테이블 800 — store `nolsoop`, 상품번호 5226121962
-- URL: https://smartstore.naver.com/nolsoop/products/5226121962 (CTA 동일)
+- URL: https://mkt.shopping.naver.com/link/682cb019814c2c37cf007724 (CTA 동일)
 - H3: 원목 타원형 템바보드 거실 리프트업 테이블 리프트 소파 테이블 800
 - 제조사·브랜드: 완소간소 / 모델명 리프트테이블 / 원산지 중국산(노르웨이숲OEM)
 - 종류 리프트업테이블 · 소재 철재·원목·템바보드 · 자재등급 E1 · 형태 타원형
@@ -18,7 +22,7 @@
 - 800 사이즈 수치: 판매 페이지에 숫자 표기 없음(이미지 안내) → 확인 불가로 처리
 
 ## 2. 싱글침대 — store `slsmsism`, 상품번호 3588096392
-- URL: https://smartstore.naver.com/slsmsism/products/3588096392 / CTA https://naver.me/xFXVZX2F
+- URL: https://mkt.shopping.naver.com/link/682cb0b7815d2663a4636293 / CTA https://mkt.shopping.naver.com/link/682cb0b7815d2663a4636293
 - H3: 미니 원룸 싱글 침대 일체형 1인용 자취방 고시원 작은 좁은방 2단 서랍형 MS 매트별도
 - 브랜드·제조사 완소간소 / 모델명 싱글침대 / 원산지 국산(경기도 광주시)
 - 사이즈 싱글 · 프레임 평상형·무헤드형·저상형·하단수납형·매트매립형 · 프레임소재 PB
@@ -32,7 +36,7 @@
 - 실측 옵션가 확인: 2단 서랍형(화이트)+멀티 싱글+프레임만 = 99,000원
 
 ## 3. 토퍼매트 — store `slsmsism`, 상품번호 3655991672
-- URL: https://smartstore.naver.com/slsmsism/products/3655991672 / CTA https://naver.me/59bv7joX
+- URL: https://mkt.shopping.naver.com/link/682cb0b762fffc0a4a4abe2d / CTA https://mkt.shopping.naver.com/link/682cb0b762fffc0a4a4abe2d
 - H3: 3단 접이식 토퍼 매트리스 원룸 1인용 수면매트 멀티싱글
 - 브랜드·제조사 완소간소 / 원산지 국산(경기도) 등 / 사이즈 멀티싱글 / 충전재 우레탄폼 / 두께 5cm
 - 부가기능: 양면사용, 미끄럼방지, 접이식, 커버분리가능, 커버패딩내장, 커버지퍼형, 커버세탁가능, 전기매트·온수매트 사용가능
@@ -44,8 +48,8 @@
 - 반품배송비: 5cm 20,000 / 7cm 30,000 / 10cm 이하 40,000 / 15cm 이상 50,000
 - 고객센터 010-9241-1739 (완소간소)
 
-## 4. 수납스툴 — https://naver.me/G6ZgGeI3 → (미확인)
-## 5. 더블침대 — https://naver.me/GVbftbRc → (미확인)
+## 4. 수납스툴 — https://mkt.shopping.naver.com/link/682cb0a6ab37d3625243bfd7 → (미확인)
+## 5. 더블침대 — https://mkt.shopping.naver.com/link/682cb0a6fd7d167e0feb3572 → (미확인)
 
 ## 대표 이미지 보충 (2026-12-14, 빈 이미지 9종)
 각 상품 판매 페이지에서 대표 이미지(og:image)와 갤러리 이미지를 1000px 원본으로 내려받아 `assets/`에 저장하고 `images`에 경로·alt를 채웠다. 아래 URL은 내려받은 이미지 원본 주소다.

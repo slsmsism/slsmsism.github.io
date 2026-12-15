@@ -4,6 +4,8 @@
 keycase(자동차 키케이스), fireplace-console(벽난로 콘솔), bench-storage(벤치 수납장),
 wardrobe(노블 장롱 세트). 모든 값은 판매 페이지에서 직접 확인했고, 페이지에 숫자로
 없는 값은 추정하지 않고 '판매 페이지에 표기 없음'으로 적었다.
+
+구매 링크(url·cta)는 2026-12-15 네이버 마케팅 링크(mkt.shopping.naver.com/link/…)로 일괄 교체.
 """
 
 PRODUCTS_D = [
@@ -14,8 +16,8 @@ PRODUCTS_D = [
         "sku": "5723501333",
         "store": "slsmsism",
         "store_name": "완소간소 스토어",
-        "url": "https://smartstore.naver.com/slsmsism/products/5723501333",
-        "cta": "https://naver.me/5wrYXp0a",
+        "url": "https://mkt.shopping.naver.com/link/682cb0a562fffc0a4a4abe2a",
+        "cta": "https://mkt.shopping.naver.com/link/682cb0a562fffc0a4a4abe2a",
         "name": "버거키 자동차 스마트키 케이스 가죽 키홀더",
         "short": "자동차 키케이스",
         "kicker": "가죽 키케이스 · 스마트키 커버",
@@ -130,8 +132,8 @@ PRODUCTS_D = [
         "sku": "6041579356",
         "store": "nolwood",
         "store_name": "완소간소샵",
-        "url": "https://smartstore.naver.com/nolwood/products/6041579356",
-        "cta": "https://naver.me/5nPLZGQk",
+        "url": "https://mkt.shopping.naver.com/link/6b2094403389755bf879fbaf",
+        "cta": "https://mkt.shopping.naver.com/link/6b2094403389755bf879fbaf",
         "name": "인테리어 벽난로 콘솔 장식장 LED조명 800",
         "short": "벽난로 콘솔",
         "kicker": "벽난로 콘솔 · LED 장식장",
@@ -241,8 +243,8 @@ PRODUCTS_D = [
         "sku": "6819059621",
         "store": "nolwood",
         "store_name": "완소간소샵",
-        "url": "https://smartstore.naver.com/nolwood/products/6819059621",
-        "cta": "https://naver.me/GIGtU6xf",
+        "url": "https://mkt.shopping.naver.com/link/6b20945a56df9e6b409f6348",
+        "cta": "https://mkt.shopping.naver.com/link/6b20945a56df9e6b409f6348",
         "name": "낮은 벤치 수납 의자 수납장 500·800·1000",
         "short": "벤치 수납장",
         "kicker": "벤치 수납 · 현관 수납장",
@@ -350,8 +352,8 @@ PRODUCTS_D = [
         "sku": "7057553473",
         "store": "nolwood",
         "store_name": "완소간소샵",
-        "url": "https://smartstore.naver.com/nolwood/products/7057553473",
-        "cta": "https://naver.me/xwwFGcLb",
+        "url": "https://mkt.shopping.naver.com/link/6b20947f6445a30ac8d0dff6",
+        "cta": "https://mkt.shopping.naver.com/link/6b20947f6445a30ac8d0dff6",
         "name": "노블 장롱 옷장·이불장·수납장 세트 10자 3000",
         "short": "노블 장롱 세트",
         "kicker": "장롱 세트 · 옷장·이불장·수납장",
